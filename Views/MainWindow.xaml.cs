@@ -40,6 +40,11 @@ namespace BreweryApp.Views
             if (CurrentUser.HasPermission("ПросмотрОтчетовПодразделения") ||
                 CurrentUser.HasPermission("ПросмотрВсехОтчетов"))
                 ReportsButton.Visibility = Visibility.Visible;
+            if (CurrentUser.HasPermission("ПросмотрВарок") || CurrentUser.HasPermission("ИсполнениеВарок"))
+                BrewerButton.Visibility = Visibility.Visible;
+
+            if (CurrentUser.HasPermission("КонтрольКачества"))
+                LabButton.Visibility = Visibility.Visible;
         }
 
         private void OpenStartPage()
@@ -52,6 +57,20 @@ namespace BreweryApp.Views
                 MainFrame.Navigate(new AgronomistPage());
             else if (CurrentUser.HasPermission("ПросмотрСвоихЗадач"))
                 MainFrame.Navigate(new MyTasksPage());
+            else if (CurrentUser.HasPermission("ПросмотрВарок") || CurrentUser.HasPermission("ИсполнениеВарок"))
+                MainFrame.Navigate(new BrewerPanel());
+            else if (CurrentUser.HasPermission("КонтрольКачества"))
+                MainFrame.Navigate(new LabPanel());
+        }
+
+        private void BrewerButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new BrewerPanel()); // твой UserControl для пивовара
+        }
+
+        private void LabButton_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new LabPanel()); // твой UserControl для лаборанта
         }
 
         private void AdminButton_Click(object sender, RoutedEventArgs e) => MainFrame.Navigate(new AdminPage());

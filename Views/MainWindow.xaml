@@ -60,6 +60,16 @@
                         Click="ReportsButton_Click"
                         Visibility="Collapsed"/>
 
+                <Button Name="BrewerButton"
+                        Content="Панель пивовара"
+                        Click="BrewerButton_Click"
+                        Visibility="Collapsed"/>
+
+                <Button Name="LabButton"
+                        Content="Панель лаборанта"
+                        Click="LabButton_Click"
+                        Visibility="Collapsed"/>
+
                 <Button Content="Выход"
                         Click="Logout_Click"
                         Margin="5,30,5,5"/>
